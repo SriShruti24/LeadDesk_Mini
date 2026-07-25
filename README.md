@@ -151,9 +151,16 @@ No real secrets are committed; both `.env` files are gitignored.
 
 ## Deployment
 
-- **Frontend:** Vercel, deploying `client/` (`vercel.json` rewrites all paths to `index.html` so client-side routes like `/admin` survive a hard refresh). Set `VITE_API_URL` to the deployed API URL.
-- **Backend:** Render, deploying `server/` as a Node web service (`render.yaml` blueprint included: `npm install` / `npm start`). Set `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL` (the deployed Vercel URL), and `NODE_ENV=production`.
+Live deployment:
+
+- **Frontend:** https://leaddesk-mini-547.netlify.app
+- **Backend:** https://leaddesk-mini-api-production-c545.up.railway.app
+
+- **Frontend:** deployed to **Netlify**, building `client/` (`netlify.toml` defines the build command/publish directory; `public/_redirects` rewrites all paths to `index.html` so client-side routes like `/admin` survive a hard refresh). `VITE_API_URL` is set as a Netlify environment variable pointing at the deployed API.
+- **Backend:** deployed to **Railway** as a Node web service (`npm install` / `npm start`), with `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL` (the deployed Netlify URL), and `NODE_ENV=production` set as service variables.
 - **Database:** Neon PostgreSQL, connected to over `DATABASE_URL` with `sslmode=require`.
+
+`render.yaml` and `client/vercel.json` are also included in the repo as ready-to-use configs for Render/Vercel, which were the originally planned platforms — the deploy moved to Railway/Netlify after hitting free-tier account limits on Render and repeated login issues on Vercel during the actual deploy session. The app and config work identically on either pair; only the account-level quota differed.
 
 ## Design Decisions
 
